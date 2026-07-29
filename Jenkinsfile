@@ -28,6 +28,14 @@ pipeline {
             }
         }
 
-    }
+        stage('Deploy') {
+            steps {
+                sh '''
+                docker rm -f devops-container || true
+                docker run -d --name devops-container -p 8080:80 devops-app:1.0
+                '''
+            }
+        }
 
+    }
 }
